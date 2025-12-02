@@ -1,6 +1,5 @@
 package jm.task.core.jdbc.dao;
 
-import antlr.Utils;
 import jm.task.core.jdbc.model.User;
 import jm.task.core.jdbc.util.Util;
 
@@ -23,7 +22,7 @@ public class UserDaoJDBCImpl implements UserDao {
                 age INT)
                 
                 """;
-        try (var con = Util.open(); Statement stmt = con.createStatement()) {
+        try (var con = Util.getConnection(); Statement stmt = con.createStatement()) {
 
             stmt.executeUpdate(sqlCreateTable);
 
@@ -37,7 +36,7 @@ public class UserDaoJDBCImpl implements UserDao {
         String sqlDropTable = """
                 DROP  TABLE Users;
                 """;
-        try (var con = Util.open(); Statement stmt = con.createStatement()) {
+        try (var con = Util.getConnection(); Statement stmt = con.createStatement()) {
 
 
             stmt.executeUpdate(sqlDropTable);
@@ -51,7 +50,7 @@ public class UserDaoJDBCImpl implements UserDao {
     public void saveUser(String name, String lastName, byte age) {
 
         String sql = "INSERT INTO Users (name, lastName, age) VALUES (?, ?, ?)";
-        try (var con = Util.open(); PreparedStatement ps = con.prepareStatement(sql)) {
+        try (var con = Util.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, name);
             ps.setString(2, lastName);
             ps.setInt(3, age);
@@ -68,7 +67,7 @@ public class UserDaoJDBCImpl implements UserDao {
         String sqlDeleteFindId = """
                 delete from Users where id = ?;
                 """;
-        try (var con = Util.open()) {
+        try (var con = Util.getConnection()) {
             PreparedStatement ps = con.prepareStatement(sqlDeleteFindId);
             ps.setLong(1, id);
             ps.executeUpdate();
@@ -83,7 +82,7 @@ public class UserDaoJDBCImpl implements UserDao {
 
         String sql = "SELECT * FROM Users";
 
-        try (var con = Util.open(); Statement stmt = con.createStatement()) {
+        try (var con = Util.getConnection(); Statement stmt = con.createStatement()) {
             ResultSet resultSet = stmt.executeQuery(sql);
             while (resultSet.next()) {
                 User user = new User();
@@ -106,7 +105,7 @@ public class UserDaoJDBCImpl implements UserDao {
         String sqlDeleteDataUsersTable = """
                 delete from Users;
                 """;
-        try (var con = Util.open(); Statement stmt = con.createStatement()) {
+        try (var con = Util.getConnection(); Statement stmt = con.createStatement()) {
             stmt.executeUpdate(sqlDeleteDataUsersTable);
         } catch (SQLException e) {
             throw new RuntimeException(e);
