@@ -19,7 +19,6 @@ public class UserDaoHibernateImpl implements UserDao {
     public void createUsersTable() {
         try (Session session = sessionFactory.openSession()) {
             session.beginTransaction();
-
             session.createNativeQuery("""
                     CREATE TABLE IF NOT EXISTS Users (
                         id BIGINT PRIMARY KEY AUTO_INCREMENT,
@@ -28,7 +27,6 @@ public class UserDaoHibernateImpl implements UserDao {
                         age TINYINT
                     );
                     """).executeUpdate();
-
             session.getTransaction().commit();
         } catch (Exception e) {
             e.printStackTrace();
@@ -39,9 +37,7 @@ public class UserDaoHibernateImpl implements UserDao {
     public void dropUsersTable() {
         try (Session session = sessionFactory.openSession()) {
             session.beginTransaction();
-
             session.createNativeQuery("DROP TABLE IF EXISTS Users").executeUpdate();
-
             session.getTransaction().commit();
         } catch (Exception e) {
             e.printStackTrace();
@@ -53,9 +49,7 @@ public class UserDaoHibernateImpl implements UserDao {
         Transaction transaction = null;
         try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
-
             session.save(new User(name, lastName, age));
-
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {
@@ -70,12 +64,10 @@ public class UserDaoHibernateImpl implements UserDao {
         Transaction transaction = null;
         try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
-
             User user = session.get(User.class, id);
             if (user != null) {
                 session.delete(user);
             }
-
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {
@@ -90,9 +82,7 @@ public class UserDaoHibernateImpl implements UserDao {
         Transaction transaction = null;
         try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
-
             List<User> users = session.createQuery("from User", User.class).getResultList();
-
             transaction.commit();
             return users;
         } catch (Exception e) {
@@ -109,9 +99,7 @@ public class UserDaoHibernateImpl implements UserDao {
         Transaction transaction = null;
         try (Session session = sessionFactory.openSession()) {
             transaction = session.beginTransaction();
-
             session.createQuery("delete from User").executeUpdate();
-
             transaction.commit();
         } catch (Exception e) {
             if (transaction != null) {

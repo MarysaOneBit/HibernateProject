@@ -10,7 +10,6 @@ import java.util.List;
 public class UserDaoJDBCImpl implements UserDao {
 
     public UserDaoJDBCImpl() {
-
     }
 
     public void createUsersTable() {
@@ -26,7 +25,6 @@ public class UserDaoJDBCImpl implements UserDao {
 
             stmt.executeUpdate(sqlCreateTable);
 
-
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -37,10 +35,7 @@ public class UserDaoJDBCImpl implements UserDao {
                 DROP  TABLE Users;
                 """;
         try (var con = Util.getConnection(); Statement stmt = con.createStatement()) {
-
-
             stmt.executeUpdate(sqlDropTable);
-
 
         } catch (SQLException e) {
             System.out.println("Table not dropped " + e.getMessage());
@@ -74,14 +69,11 @@ public class UserDaoJDBCImpl implements UserDao {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public List<User> getAllUsers() {
         List<User> users = new ArrayList<User>();
-
         String sql = "SELECT * FROM Users";
-
         try (var con = Util.getConnection(); Statement stmt = con.createStatement()) {
             ResultSet resultSet = stmt.executeQuery(sql);
             while (resultSet.next()) {
@@ -95,8 +87,6 @@ public class UserDaoJDBCImpl implements UserDao {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
-
         return users;
     }
 
