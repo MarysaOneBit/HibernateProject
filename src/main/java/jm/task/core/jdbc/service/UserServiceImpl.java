@@ -8,11 +8,9 @@ import java.util.List;
 
 public class UserServiceImpl implements UserService {
 
-    // Приватное поле
-    private final UserDao userDao;
+    private final UserDao userDao = new UserDaoHibernateImpl();
 
     public UserServiceImpl() {
-        this.userDao = new UserDaoHibernateImpl();
     }
 
     @Override

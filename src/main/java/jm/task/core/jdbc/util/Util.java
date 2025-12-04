@@ -16,7 +16,7 @@ public final class Util {
 
     public Util() {}
 
-    private static SessionFactory sessionFactory;
+    private SessionFactory sessionFactory;
 
     public static Connection getConnection() {
         try {
